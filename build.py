@@ -131,6 +131,28 @@ page = f"""<!DOCTYPE html>
   .cover-meta {{ color:#999; font-size:.78em; letter-spacing:.12em; margin:0 0 0 2em; text-indent:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif; }}
   .hint {{ color:#bbb; font-size:.82em; margin:0 0 0 .85em; text-indent:0; }}
   .end-note {{ color:#ccc; margin:0 2em 0 .85em; text-indent:0; }}
+  .sequel {{
+    writing-mode: horizontal-tb;
+    width: min(86vw, 400px);
+    height: calc(100dvh - 52px - 46px - 64px);
+    margin: 0 2.2em 0 1.6em;
+    border:1px solid #2c2c2c; border-radius:18px;
+    background:linear-gradient(180deg,#101623 0%,#05070d 55%,#000 100%);
+    overflow:hidden; display:flex; flex-direction:column;
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+  }}
+  .sequel img {{ width:100%; height:38%; flex:none; object-fit:cover; display:block; }}
+  .sequel-body {{ padding:16px 20px 18px; min-height:0; text-align:center; display:flex; flex-direction:column; align-items:center; flex:1; }}
+  .sequel-label {{ color:#9db4d8; font-size:11px; letter-spacing:.42em; margin-bottom:7px; }}
+  .sequel-title {{ font-size:24px; font-weight:700; letter-spacing:.14em; line-height:1.5; font-family:"Hiragino Mincho ProN","Yu Mincho",serif; }}
+  .sequel-copy {{ color:#d8d8d8; font-size:13.5px; line-height:1.8; margin:10px 0 0; text-indent:0 !important; }}
+  .sequel-quote {{ color:#fff; font-size:14.5px; line-height:1.8; margin:9px 0 0; text-indent:0 !important; font-family:"Hiragino Mincho ProN","Yu Mincho",serif; }}
+  .sequel-link {{
+    margin-top:auto; display:inline-block; color:#000; background:#fff;
+    text-decoration:none; font-size:16px; font-weight:700; letter-spacing:.08em;
+    padding:12px 32px; border-radius:999px; flex:none;
+  }}
+  .sequel-link:active {{ background:#cfd8ea; }}
   .scene {{
     writing-mode: horizontal-tb;
     width: min(88vw, 560px);
@@ -261,6 +283,16 @@ page = f"""<!DOCTYPE html>
   <h2 class="characters-title" id="characters">登場人物</h2>
   {characters_html}
   {''.join(body)}
+  <section class="sequel" aria-label="続編">
+    <img src="https://puru2purunyan.github.io/kidoku-novel/images/scene-cover.webp" alt="夜、スマートフォンを見つめる朔">
+    <div class="sequel-body">
+      <div class="sequel-label">続編</div>
+      <div class="sequel-title">午前零時の既読</div>
+      <p class="sequel-copy">主人公は、救急医の霧島朔。亡くなった妹の番号へ送ったメッセージに、ある夜、午前零時、「既読」が付いた。</p>
+      <p class="sequel-quote">「既読を付けても、返信できなかった理由とは」</p>
+      <a class="sequel-link" href="https://puru2purunyan.github.io/kidoku-novel/?v=2&openExternalBrowser=1">続編を読む →</a>
+    </div>
+  </section>
 </main>
 
 <footer>
