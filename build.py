@@ -37,13 +37,13 @@ CHARACTERS = [
     ("char-fuyuko", "真白 冬子", "ましろ ふゆこ・53歳", "未送信堂の社長。栞の恩人。"),
 ]
 characters_html = "".join(
-    f'<article class="char-card"><img src="images/{img}.webp?v=3" alt="{name}の顔イラスト" loading="lazy">'
+    f'<article class="char-card"><img src="images/{img}.webp?v=4" alt="{name}の顔イラスト" loading="eager">'
     f'<div class="char-name">{name}</div><div class="char-read">{read}</div>'
     f'<p class="char-desc">{desc}</p></article>'
     for img, name, read, desc in CHARACTERS
 )
 characters_overlay_html = "".join(
-    f'<article class="overlay-card"><img src="images/{img}.webp?v=3" alt="{name}の顔イラスト" loading="lazy">'
+    f'<article class="overlay-card"><img src="images/{img}.webp?v=4" alt="{name}の顔イラスト" loading="lazy">'
     f'<div class="char-name">{name}</div><div class="char-read">{read}</div>'
     f'<p class="char-desc">{desc}</p></article>'
     for img, name, read, desc in CHARACTERS
@@ -250,7 +250,7 @@ page = f"""<!DOCTYPE html>
 
 <main id="reader" aria-label="小説本文">
   <div class="cover-title">午前零時の返信</div>
-  <figure class="scene"><img src="images/scene-cover.webp?v=2" alt="雪の病院の屋上でスマートフォンを見つめる澪"></figure>
+  <figure class="scene"><img src="images/scene-cover.webp?v=2" fetchpriority="high" alt="雪の病院の屋上でスマートフォンを見つめる澪"></figure>
   <p class="cover-copy">『午前零時の未送信』の続編。主人公は、看護師の一ノ瀬澪。</p>
   <p class="cover-copy">亡くなった兄の番号へ送り続けたメッセージに、ある夜、午前零時に返信が来た。</p>
   <p class="cover-copy">「ごめん、遅くなった。澪、元気か」</p>
