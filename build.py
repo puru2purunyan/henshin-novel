@@ -82,7 +82,7 @@ page = f"""<!DOCTYPE html>
 <meta property="og:description" content="次に君を好きになる男を疑ってほしい。そいつが、僕を殺したからだ――。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://puru2purunyan.github.io/henshin-novel/">
-<meta property="og:image" content="https://puru2purunyan.github.io/henshin-novel/images/scene-cover.webp">
+<meta property="og:image" content="https://puru2purunyan.github.io/henshin-novel/images/scene-cover.webp?v=2">
 <style>
   :root {{ --fs: 18px; color-scheme: dark; }}
   * {{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }}
@@ -250,7 +250,7 @@ page = f"""<!DOCTYPE html>
 
 <main id="reader" aria-label="小説本文">
   <div class="cover-title">午前零時の返信</div>
-  <figure class="scene"><img src="images/scene-cover.webp" alt="雪の病院の屋上でスマートフォンを見つめる澪"></figure>
+  <figure class="scene"><img src="images/scene-cover.webp?v=2" alt="雪の病院の屋上でスマートフォンを見つめる澪"></figure>
   <p class="cover-copy">『午前零時の未送信』の続編。主人公は、看護師の一ノ瀬澪。</p>
   <p class="cover-copy">亡くなった兄の番号へ送り続けたメッセージに、ある夜、午前零時に返信が来た。</p>
   <p class="cover-copy">「ごめん、遅くなった。澪、元気か」</p>
