@@ -39,8 +39,8 @@ CHARACTERS = [
 
 # ふりがな（名前と難しい言葉だけ）。FURIGANA=False にすると元に戻る。
 FURIGANA = True
-RUBY_NAMES = {'一ノ瀬澪': 'いちのせみお', '霧島朔': 'きりしまさく', '藤堂栞': 'とうどうしおり', '久遠透': 'くおんとおる', '神代悠真': 'かみしろゆうま', '神代文子': 'かみしろふみこ', '桐生景': 'きりゅうけい', '真壁朝子': 'まかべあさこ', '真白冬子': 'ましろふゆこ', '一ノ瀬蒼': 'いちのせそう', '澪': 'みお', '朔': 'さく', '栞': 'しおり', '透': 'とおる', '悠真': 'ゆうま', '蒼': 'そう'}
-RUBY_WORDS = {'未送信堂': 'みそうしんどう', '未送信': 'みそうしん', '星屑荘': 'ほしくずそう', '白嶺高原': 'しらねこうげん', '展望台': 'てんぼうだい', '写真集': 'しゃしんしゅう', '下書き': 'したがき', '遺骨': 'いこつ', '遺品': 'いひん', '嫉妬': 'しっと', '偽造': 'ぎぞう', '復旧': 'ふっきゅう', '対峙': 'たいじ', '逮捕': 'たいほ', '失踪': 'しっそう', '吹雪': 'ふぶき', '雪原': 'せつげん', '手すり': 'てすり', '指輪': 'ゆびわ', '婚約': 'こんやく', '弁護士': 'べんごし', '編集者': 'へんしゅうしゃ', '同僚': 'どうりょう', '山小屋': 'やまごや', '既読': 'きどく', '弔': 'とむら', '救急医': 'きゅうきゅうい', '看護師': 'かんごし', '夜勤': 'やきん', '病棟': 'びょうとう', '連携': 'れんけい', '端末': 'たんまつ', '録音': 'ろくおん', '刑事': 'けいじ'}
+RUBY_NAMES = {'一ノ瀬澪': 'いちのせみお', '霧島朔': 'きりしまさく', '藤堂栞': 'とうどうしおり', '久遠透': 'くおんとおる', '神代悠真': 'かみしろゆうま', '神代文子': 'かみしろふみこ', '桐生景': 'きりゅうけい', '真壁朝子': 'まかべあさこ', '真白冬子': 'ましろふゆこ', '一ノ瀬蒼': 'いちのせそう', '澪': 'みお', '朔': 'さく', '栞': 'しおり', '透': 'とおる', '悠真': 'ゆうま', '蒼': 'そう', '景': 'けい', '朝子': 'あさこ', '冬子': 'ふゆこ', '文子': 'ふみこ', '凪': 'なぎ'}
+RUBY_WORDS = {'光景': 'こうけい', '未送信堂': 'みそうしんどう', '未送信': 'みそうしん', '星屑荘': 'ほしくずそう', '白嶺高原': 'しらねこうげん', '展望台': 'てんぼうだい', '写真集': 'しゃしんしゅう', '下書き': 'したがき', '遺骨': 'いこつ', '遺品': 'いひん', '嫉妬': 'しっと', '偽造': 'ぎぞう', '復旧': 'ふっきゅう', '対峙': 'たいじ', '逮捕': 'たいほ', '失踪': 'しっそう', '吹雪': 'ふぶき', '雪原': 'せつげん', '手すり': 'てすり', '指輪': 'ゆびわ', '婚約': 'こんやく', '弁護士': 'べんごし', '編集者': 'へんしゅうしゃ', '同僚': 'どうりょう', '山小屋': 'やまごや', '既読': 'きどく', '弔': 'とむら', '救急医': 'きゅうきゅうい', '看護師': 'かんごし', '夜勤': 'やきん', '病棟': 'びょうとう', '連携': 'れんけい', '端末': 'たんまつ', '録音': 'ろくおん', '刑事': 'けいじ'}
 def add_ruby(text, seen_names, seen_words, all_names=False):
     if not FURIGANA:
         return text
@@ -66,13 +66,13 @@ def add_ruby(text, seen_names, seen_words, all_names=False):
 characters_html = "".join(
     f'<article class="char-card"><img src="images/{img}.webp?v=4" alt="{name}の顔イラスト" loading="eager">'
     f'<div class="char-name">{name}</div><div class="char-read">{read}</div>'
-    f'<p class="char-desc">{desc}</p></article>'
+    f'<p class="char-desc">{add_ruby(desc, set(), set(), all_names=True)}</p></article>'
     for img, name, read, desc in CHARACTERS
 )
 characters_overlay_html = "".join(
     f'<article class="overlay-card"><img src="images/{img}.webp?v=4" alt="{name}の顔イラスト" loading="lazy">'
     f'<div class="char-name">{name}</div><div class="char-read">{read}</div>'
-    f'<p class="char-desc">{desc}</p></article>'
+    f'<p class="char-desc">{add_ruby(desc, set(), set(), all_names=True)}</p></article>'
     for img, name, read, desc in CHARACTERS
 )
 
@@ -304,10 +304,10 @@ page = f"""<!DOCTYPE html>
 <main id="reader" aria-label="小説本文">
   <div class="cover-title" id="cover">午前零時の返信</div>
   <figure class="scene"><img src="images/scene-cover.webp?v=2" fetchpriority="high" alt="雪の病院の屋上でスマートフォンを見つめる澪"></figure>
-  <p class="cover-copy">『午前零時の未送信』の続編。主人公は、看護師の一ノ瀬澪。</p>
+  <p class="cover-copy">『午前零時の未送信』の続編。主人公は、看護師の<ruby>一ノ瀬澪<rt>いちのせみお</rt></ruby>。</p>
   <p class="cover-copy">亡くなった兄の番号へ送り続けたメッセージに、ある夜、午前零時に返信が来た。</p>
   <p class="cover-copy">「ごめん、遅くなった。澪、元気か」</p>
-  <p class="cover-copy">番号の今の持ち主は、澪の病院に来た救急医。でも彼は「返信していない」と言う。送り主は、誰なのか。</p>
+  <p class="cover-copy">番号の今の持ち主は、<ruby>澪<rt>みお</rt></ruby>の病院に来た救急医。でも彼は「返信していない」と言う。送り主は、誰なのか。</p>
   <p class="hint">← 左へスクロールして読み進めてください。画面の左側をタップしても進みます。</p>
   <p class="cover-meta">全{len(sections)}節・約{chars:,}字・読了目安{minutes}分</p>
   <h2 class="characters-title" id="characters">登場人物</h2>
@@ -318,9 +318,9 @@ page = f"""<!DOCTYPE html>
     <div class="sequel-body">
       <div class="sequel-label">続編</div>
       <div class="sequel-title">午前零時の既読</div>
-      <p class="sequel-copy">主人公は、救急医の霧島朔。亡くなった妹の番号へ送ったメッセージに、ある夜、午前零時、「既読」が付いた。</p>
+      <p class="sequel-copy">主人公は、救急医の<ruby>霧島朔<rt>きりしまさく</rt></ruby>。亡くなった妹の番号へ送ったメッセージに、ある夜、午前零時、「既読」が付いた。</p>
       <p class="sequel-quote">「既読を付けても、返信できなかった理由とは」</p>
-      <a class="sequel-link" href="https://puru2purunyan.github.io/kidoku-novel/?v=3&openExternalBrowser=1">続編を読む →</a>
+      <a class="sequel-link" href="https://puru2purunyan.github.io/kidoku-novel/?v=4&openExternalBrowser=1">続編を読む →</a>
     </div>
   </section>
 </main>
