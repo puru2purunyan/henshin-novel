@@ -36,6 +36,33 @@ CHARACTERS = [
     ("char-asako", "真壁 朝子", "まかべ あさこ・68歳", "山小屋「星屑荘」の主人。"),
     ("char-fuyuko", "真白 冬子", "ましろ ふゆこ・53歳", "未送信堂の社長。栞の恩人。"),
 ]
+
+# ふりがな（名前と難しい言葉だけ）。FURIGANA=False にすると元に戻る。
+FURIGANA = True
+RUBY_NAMES = {'一ノ瀬澪': 'いちのせみお', '霧島朔': 'きりしまさく', '藤堂栞': 'とうどうしおり', '久遠透': 'くおんとおる', '神代悠真': 'かみしろゆうま', '神代文子': 'かみしろふみこ', '桐生景': 'きりゅうけい', '真壁朝子': 'まかべあさこ', '真白冬子': 'ましろふゆこ', '一ノ瀬蒼': 'いちのせそう', '澪': 'みお', '朔': 'さく', '栞': 'しおり', '透': 'とおる', '悠真': 'ゆうま', '蒼': 'そう'}
+RUBY_WORDS = {'未送信堂': 'みそうしんどう', '未送信': 'みそうしん', '星屑荘': 'ほしくずそう', '白嶺高原': 'しらねこうげん', '展望台': 'てんぼうだい', '写真集': 'しゃしんしゅう', '下書き': 'したがき', '遺骨': 'いこつ', '遺品': 'いひん', '嫉妬': 'しっと', '偽造': 'ぎぞう', '復旧': 'ふっきゅう', '対峙': 'たいじ', '逮捕': 'たいほ', '失踪': 'しっそう', '吹雪': 'ふぶき', '雪原': 'せつげん', '手すり': 'てすり', '指輪': 'ゆびわ', '婚約': 'こんやく', '弁護士': 'べんごし', '編集者': 'へんしゅうしゃ', '同僚': 'どうりょう', '山小屋': 'やまごや', '既読': 'きどく', '弔': 'とむら', '救急医': 'きゅうきゅうい', '看護師': 'かんごし', '夜勤': 'やきん', '病棟': 'びょうとう', '連携': 'れんけい', '端末': 'たんまつ', '録音': 'ろくおん', '刑事': 'けいじ'}
+def add_ruby(text, seen_names, seen_words, all_names=False):
+    if not FURIGANA:
+        return text
+    out = []
+    i = 0
+    terms = sorted({**RUBY_WORDS, **RUBY_NAMES}.items(), key=lambda kv: -len(kv[0]))
+    while i < len(text):
+        for term, reading in terms:
+            if text.startswith(term, i):
+                seen = seen_names if term in RUBY_NAMES else seen_words
+                if term not in seen or (all_names and term in RUBY_NAMES):
+                    seen.add(term)
+                    out.append(f"<ruby>{term}<rt>{reading}</rt></ruby>")
+                else:
+                    out.append(term)
+                i += len(term)
+                break
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
 characters_html = "".join(
     f'<article class="char-card"><img src="images/{img}.webp?v=4" alt="{name}の顔イラスト" loading="eager">'
     f'<div class="char-name">{name}</div><div class="char-read">{read}</div>'
@@ -50,6 +77,7 @@ characters_overlay_html = "".join(
 )
 
 body = []
+seen_words = set()
 menu = ['<button class="menu-item" data-target="cover">午前零時の返信（表紙）</button>',
         '<button class="menu-item" data-target="characters">登場人物</button>']
 used_scenes = set()
@@ -57,9 +85,10 @@ for i, (title, paras) in enumerate(sections, 1):
     cid = f"ch{i}"
     menu.append(f'<button class="menu-item" data-target="{cid}">{html.escape(title)}</button>')
     body.append(f'<h2 id="{cid}">{html.escape(title)}</h2>')
+    seen_names = set()
     for p in paras:
         cls = ' class="dialogue"' if p.startswith(("「", "『")) else ""
-        body.append(f"<p{cls}>{html.escape(p)}</p>")
+        body.append(f"<p{cls}>{add_ruby(html.escape(p), seen_names, seen_words, all_names=not cls)}</p>")
         for anchor, img, caption in SCENES:
             if anchor in p and img not in used_scenes:
                 used_scenes.add(img)
@@ -153,6 +182,7 @@ page = f"""<!DOCTYPE html>
     padding:12px 32px; border-radius:999px; flex:none;
   }}
   .sequel-link:active {{ background:#cfd8ea; }}
+  ruby rt {{ font-size:.5em; color:#b9c6de; letter-spacing:0; }}
   .scene {{
     writing-mode: horizontal-tb;
     width: min(88vw, 560px);
